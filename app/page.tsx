@@ -459,7 +459,7 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
               </p>
             </Reveal>
             <Reveal><Pricing /></Reveal>
-            <Reveal className="addons">
+            {/*<Reveal className="addons">
               {addons.map((a) => <div key={a.title} className="addon"><b>{a.title}</b><span>{a.text}</span></div>)}
             </Reveal>
             <Reveal>
@@ -471,7 +471,7 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
                 </div>
                 <a className="btn btn-light" href={`${demoHref}${encodeURIComponent(" (design partner)")}`}>Apply <ArrowRight className="go" size={18} strokeWidth={1.5} /></a>
               </Bp>
-            </Reveal>
+            </Reveal>*/}
           </div>
         </section>
 

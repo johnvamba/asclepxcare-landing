@@ -139,7 +139,7 @@ export function ProductTour() {
               <li key={p}><Check size={16} strokeWidth={1.5} />{p}</li>
             ))}
           </ul>
-          <TitleBlock rows={t.rows} />
+          {/*<TitleBlock rows={t.rows} />*/}
         </div>
         <div>{t.mock}</div>
       </div>

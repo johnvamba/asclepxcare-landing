@@ -81,7 +81,7 @@ export function Pricing() {
         ))}
       </div>
 
-      <div className="calc">
+      {/*<div className="calc">
         <div className="calc-in">
           <span className="eyebrow">Estimate your month</span>
           <h3>How many active patients do you expect?</h3>
@@ -139,7 +139,7 @@ export function Pricing() {
             <b>{best.p.name}</b> would be <b>{share.toFixed(1)}%</b> of it. Your rates and mix will differ.
           </p>
         </div>
-      </div>
+      </div>*/}
     </>
   );
 }

@@ -55,7 +55,7 @@ export function HeroSchematic() {
 
   const steps = [
     { p: 2, icon: BellRing, k: "Alert", v: "Caution · blood pressure", d: "SBP 142 is in the 130–159 band. Contact within 4 business hours.", m: "Due 12:12" },
-    { p: 3, icon: ListChecks, k: "Worklist", v: "RPM: Outreach", d: "Urgent task for the enrollment's care manager, Noah Reyes, RN.", m: "Task.focus → Observation" },
+    { p: 3, icon: ListChecks, k: "Worklist", v: "RPM: Outreach", d: "Urgent task for the enrollment's care manager, Nurse N.", m: "Task.focus → Observation" },
     { p: 4, icon: Timer, k: "Time", v: "Phone call", d: "Interactive time logged against the RPM enrollment.", m: `00:${mm}:00` },
     { p: 5, icon: Receipt, k: "Billing", v: "99457", d: "RPM management, first 20 minutes. Month locked by the reviewer.", m: "22 min · interactive ✓" },
   ];

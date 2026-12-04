@@ -54,11 +54,11 @@ function Kpis({ items }: { items: [string, string][] }) {
 /* ---------------- Worklist ---------------- */
 export function WorklistMock() {
   const rows = [
-    { t: "TCM: Contact the patient within 2 business days", p: "Harold Becker", pr: ["Urgent", "tag-urgent"], due: "Fri Nov 13", sel: true },
-    { t: "RPM: Outreach after a caution reading", p: "Maria Alvarez", pr: ["Urgent", "tag-urgent"], due: "Today 12:12" },
-    { t: "CCM: Monthly care-plan review", p: "James Okafor", pr: ["Routine", ""], due: "Fri Nov 13" },
-    { t: "BHI: Repeat PHQ-9", p: "Rosa Delgado", pr: ["Routine", ""], due: "Wed Nov 18" },
-    { t: "Close the loop: food bank referral", p: "Lin Wei", pr: ["Overdue", "tag-stat"], due: "Yesterday" },
+    { t: "TCM: Contact the patient within 2 business days", p: "Patient H.", pr: ["Urgent", "tag-urgent"], due: "Fri Nov 13", sel: true },
+    { t: "RPM: Outreach after a caution reading", p: "Patient M", pr: ["Urgent", "tag-urgent"], due: "Today 12:12" },
+    { t: "CCM: Monthly care-plan review", p: "Patient J", pr: ["Routine", ""], due: "Fri Nov 13" },
+    { t: "BHI: Repeat PHQ-9", p: "Patient R", pr: ["Routine", ""], due: "Wed Nov 18" },
+    { t: "Close the loop: food bank referral", p: "Patient L", pr: ["Overdue", "tag-stat"], due: "Yesterday" },
   ];
   return (
     <MockFrame url="/worklist?view=mine" on="work">
@@ -106,7 +106,7 @@ export function CarePlanMock() {
   return (
     <MockFrame url="/patients/41/care-plans/7" on="plans">
       <div className="mock-h">
-        <div><h4>Hypertension &amp; type 2 diabetes</h4><span className="sub">Maria Alvarez · MRN-000041 · care manager Noah Reyes, RN</span></div>
+        <div><h4>Hypertension &amp; type 2 diabetes</h4><span className="sub">Patient M. · MRN-000041 · care manager Nurse N.</span></div>
         <span className="status s-success">Published v3</span>
       </div>
       <div className="mlayers">
@@ -143,10 +143,10 @@ export function CarePlanMock() {
 /* ---------------- Alert queue ---------------- */
 export function AlertsMock() {
   const rows = [
-    { s: ["Critical", "s-critical"], what: "Weight +3.6 lb overnight", p: "Harold Becker · RPM, heart failure", due: "41 min", act: "I'm on it" },
-    { s: ["Caution", "s-warning"], what: "BP 142/91 mm[Hg]", p: "Maria Alvarez · RPM", due: "12:12", act: "I'm on it" },
-    { s: ["Pattern", "s-info"], what: "BP: 8 of the last 10 above 130/80", p: "Maria Alvarez · RPM", due: "Tomorrow 08:12", act: "I'm on it" },
-    { s: ["Caution", "s-warning"], what: "Fasting glucose 162 mg/dL", p: "James Okafor · CCM + RPM", due: "15:40", act: "Resolve" },
+    { s: ["Critical", "s-critical"], what: "Weight +3.6 lb overnight", p: "Patient H. · RPM, heart failure", due: "41 min", act: "I'm on it" },
+    { s: ["Caution", "s-warning"], what: "BP 142/91 mm[Hg]", p: "Patient M. · RPM", due: "12:12", act: "I'm on it" },
+    { s: ["Pattern", "s-info"], what: "BP: 8 of the last 10 above 130/80", p: "Patient M. · RPM", due: "Tomorrow 08:12", act: "I'm on it" },
+    { s: ["Caution", "s-warning"], what: "Fasting glucose 162 mg/dL", p: "Patient J. · CCM + RPM", due: "15:40", act: "Resolve" },
   ];
   return (
     <MockFrame url="/monitoring" on="mon">
@@ -179,11 +179,11 @@ export function AlertsMock() {
 /* ---------------- Billing worksheet ---------------- */
 export function WorksheetMock() {
   const rows = [
-    { p: "Maria Alvarez", prog: "RPM", min: 22, max: 60, marks: [20, 40], code: "99457", st: ["Ready", "s-success"] },
-    { p: "James Okafor", prog: "CCM", min: 47, max: 60, marks: [20, 40], code: "99490 + 99439", st: ["Ready", "s-success"] },
-    { p: "Rosa Delgado", prog: "BHI", min: 14, max: 60, marks: [20], code: "—", st: ["6 min short", "s-warning"] },
-    { p: "Lin Wei", prog: "PCM", min: 31, max: 60, marks: [30], code: "99426", st: ["No consent", "s-critical"] },
-    { p: "Harold Becker", prog: "TCM", min: 0, max: 0, marks: [], code: "99495", st: ["2 of 3 milestones", "s-info"] },
+    { p: "Patient M.", prog: "RPM", min: 22, max: 60, marks: [20, 40], code: "99457", st: ["Ready", "s-success"] },
+    { p: "Patient J.", prog: "CCM", min: 47, max: 60, marks: [20, 40], code: "99490 + 99439", st: ["Ready", "s-success"] },
+    { p: "Patient R.", prog: "BHI", min: 14, max: 60, marks: [20], code: "—", st: ["6 min short", "s-warning"] },
+    { p: "Patient L.", prog: "PCM", min: 31, max: 60, marks: [30], code: "99426", st: ["No consent", "s-critical"] },
+    { p: "Patient H.", prog: "TCM", min: 0, max: 0, marks: [], code: "99495", st: ["2 of 3 milestones", "s-info"] },
   ];
   return (
     <MockFrame url="/time/worksheet?month=2026-11" on="bill">
@@ -227,7 +227,7 @@ export function PortalMock() {
       <div className="mphone-in">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
           <h5 style={{ font: "600 19px var(--font-heading)", margin: 0 }}>My care</h5>
-          <span className="tag tag-accent">Maria</span>
+          <span className="tag tag-accent">M</span>
         </div>
         <div className="m911"><Phone size={14} strokeWidth={1.5} />Emergency? Call 911</div>
         <div>
@@ -246,14 +246,14 @@ export function PortalMock() {
         </div>
         <div style={{ borderTop: "1px solid var(--color-hairline)", paddingTop: 8, display: "grid", gap: 4, fontSize: 12 }}>
           <b style={{ font: "600 14px var(--font-heading)" }}>Northside RPM team</b>
-          <span>Dr. Priya Chen · Noah Reyes, RN (care manager)</span>
+          <span>Dr. P · Nurse N. (care manager)</span>
         </div>
         <div style={{ background: "var(--color-accent-100)", padding: 8, fontSize: 12, display: "grid", gap: 2 }}>
-          <span style={{ display: "flex", gap: 6, alignItems: "center", fontWeight: 600 }}><MessageSquare size={13} strokeWidth={1.5} />Noah Reyes, RN</span>
+          <span style={{ display: "flex", gap: 6, alignItems: "center", fontWeight: 600 }}><MessageSquare size={13} strokeWidth={1.5} />Nurse N.</span>
           <span>Your readings are coming down. Keep taking them each morning before coffee.</span>
         </div>
         <div style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 11.5, color: "var(--color-text-muted)" }}>
-          <ShieldCheck size={13} strokeWidth={1.5} />Caregiver Ana Alvarez · consent on file
+          <ShieldCheck size={13} strokeWidth={1.5} />Caregiver A · consent on file
         </div>
         <span className="mbtn p" style={{ justifyContent: "center" }}><Plus size={13} strokeWidth={1.5} />Add a reading</span>
       </div>
@@ -265,7 +265,7 @@ export function PortalMock() {
 export function ReferralMock() {
   const steps = [
     { t: "Screened: AHC-HRSN", d: "Food insecurity and transportation positive", w: "Nov 2", on: true },
-    { t: "Referred to Eastside Community Food Bank", d: "Sent by Noah Reyes, RN · secure link", w: "Nov 2", on: true },
+    { t: "Referred to Eastside Community Food Bank", d: "Sent by RN · secure link", w: "Nov 2", on: true },
     { t: "Accepted by the food bank", d: "“Enrolled in weekly pantry delivery.”", w: "Nov 3", on: true },
     { t: "Update from the food bank", d: "First delivery made Nov 9", w: "Nov 9", on: true },
     { t: "Closed by the food bank", d: "Need met · close-the-loop task completed", w: "Nov 10", on: true },
@@ -273,7 +273,7 @@ export function ReferralMock() {
   return (
     <MockFrame url="/referrals/118" on="ref">
       <div className="mock-h">
-        <div><h4>Referral · social need</h4><span className="sub">Lin Wei · food insecurity (SDOHCC) · ServiceRequest/referral-118</span></div>
+        <div><h4>Referral · social need</h4><span className="sub">Patient L. · food insecurity (SDOHCC) · ServiceRequest/referral-118</span></div>
         <span className="status s-success">Completed</span>
       </div>
       <div className="mock-split">
