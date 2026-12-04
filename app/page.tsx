@@ -4,10 +4,11 @@ import {
   Smartphone, Stethoscope, Users, Workflow, Network, Brain, CalendarClock, Scale, Droplet, Wind, HeartPulse, Gauge,
 } from "lucide-react";
 import { Nav } from "@/components/Nav";
-import { BrandLogo, BrandMark } from "@/components/BrandLogo";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Bp } from "@/components/Bp";
 import { Reveal } from "@/components/Reveal";
 import { HeroSchematic } from "@/components/HeroSchematic";
+import { CareTeam } from "@/components/CareTeam";
 import { ProductTour } from "@/components/ProductTour";
 import { ProgramLibrary } from "@/components/ProgramLibrary";
 import { TierBand } from "@/components/TierBand";
@@ -123,6 +124,20 @@ export default function Home() {
           </div>
         </div>
 
+        {/* ---------------- CARE TEAM ---------------- */}
+        <section className="sec sec-white" id="team" style={{ borderTop: 0 }}>
+          <div className="wrap">
+            <Reveal className="sec-head">
+              <div className="left">
+                <span className="eyebrow">Who it&apos;s for</span>
+                <h2 className="h2">One record. <em>The whole care team.</em></h2>
+              </div>
+              <p className="lede">Every role gets its own view of the same patient.</p>
+            </Reveal>
+            <CareTeam />
+          </div>
+        </section>
+
         {/* ---------------- HOW PROGRAMS WORK ---------------- */}
         <section className="sec" id="how">
           <div className="wrap">
@@ -151,10 +166,7 @@ export default function Home() {
               <Reveal className="stack" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                 <h3 className="h3">Variants and custom programs</h3>
                 <p className="muted">
-                  Make a <b>variant</b> of a library program, such as a diabetes track of CCM with its own queue, forms and
-                  monthly glucose-log review. It keeps CCM&apos;s billing and exclusions. Or make a <b>custom program</b>{" "}
-                  with your own codes for a payer contract, or tracked-only minutes against a grant target. The simulator turns
-                  sample minutes into the codes a month would produce.
+                  A diabetes track of CCM keeps CCM&apos;s billing. A payer&apos;s coaching contract brings its own codes.
                 </p>
                 <TitleBlock rows={[["Phase", "P2 program engine"], ["FHIR", "EpisodeOfCare · Consent · ChargeItem"], ["Rules", "CY 2026 · versioned by year"]]} />
               </Reveal>
@@ -206,18 +218,6 @@ export default function Home() {
               </p>
             </Reveal>
             <Reveal><ProgramLibrary /></Reveal>
-            <div className="lib-note">
-              <Reveal><p className="muted" style={{ fontSize: 15 }}>
-                <b style={{ color: "var(--color-text)" }}>Exclusions are checked for you.</b> CCM and PCM by the same practitioner,
-                BHI and CoCM, APCM with CCM, PCM or TCM, the APCM behavioral health add-on with BHI or CoCM, and two programs of
-                the same family in one month. Variants inherit their base program&apos;s rules.
-              </p></Reveal>
-              <Reveal delay={100}><p className="muted" style={{ fontSize: 15 }}>
-                <b style={{ color: "var(--color-text)" }}>Sessions and episodes count correctly.</b> Advance care planning, counseling and
-                education count each day&apos;s interactive time as one session. TCM counts a 30-day episode and suggests its code only
-                in the month of the visit.
-              </p></Reveal>
-            </div>
           </div>
         </section>
 
@@ -243,10 +243,6 @@ export default function Home() {
                   <div className="alert-row"><span className="sev">Caution</span><span className="by">Caution tier or weight change. Urgent outreach task.</span><span className="due">4 business h</span></div>
                   <div className="alert-row"><span className="sev">Pattern</span><span className="by">Blood pressure or glucose trend, such as 3 of the last 10 above 130/80.</span><span className="due">1 business day</span></div>
                 </div>
-                <p className="muted" style={{ marginTop: 20, fontSize: 15 }}>
-                  Business hours are yours. A clock started after hours starts at the next opening: Friday 16:00 plus 4 hours
-                  is Monday 11:00. One alert stays open per patient and rule, so repeats add up instead of piling up.
-                </p>
                 <div style={{ marginTop: 24 }}>
                   <TitleBlock rows={[["Phase", "P4 remote monitoring"], ["FHIR", "Observation · Device · Task"], ["Profiles", "COPD SpO₂ · rate control"]]} />
                 </div>
@@ -269,11 +265,9 @@ export default function Home() {
               <Reveal style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 <h3 className="h3">A device data API vendors can use on day one</h3>
                 <p className="muted">
-                  Device vendors and aggregators send JSON or FHIR Observations with an organization key; only its SHA-256 is
-                  stored. Readings match patients by device serial number, units are converted (lb to kg, mmol/L to mg/dL), and
-                  re-sending a reading does nothing. Responses never carry patient details.
+                  JSON or FHIR Observations, matched by device serial number. Units are converted, duplicates ignored, and
+                  responses never carry patient details.
                 </p>
-                <p className="muted">Device days are counted for every patient, ready for the device-supply codes.</p>
               </Reveal>
               <Reveal delay={120}>
                 <div className="code-cap"><span>POST /api/monitoring/v1/readings</span><span>600 requests / min / key</span></div>
@@ -341,13 +335,6 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
                     <b>0</b>
                     <span><strong>errors in the HL7 FHIR Validator</strong><br /><span className="muted">On the full demo dataset, in R5 and in R4.</span></span>
                   </Bp>
-                </Reveal>
-                <Reveal delay={160}>
-                  <p className="muted" style={{ fontSize: 15 }}>
-                    Read and search for every resource, standard search parameters and <span className="mono">_include</span>,
-                    ETag reads, and versioned create and update for Task with <span className="mono">If-Match</span>. A
-                    CapabilityStatement at <span className="mono">/metadata</span> mirrors the routes.
-                  </p>
                 </Reveal>
               </div>
             </div>
@@ -496,13 +483,21 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
                 <span className="eyebrow">Getting started</span>
                 <h2 className="h2">From demo to <em>first locked month.</em></h2>
               </div>
-              <p className="lede">Most of set-up is choosing, not building: which programs you offer, who works which queue, what each code costs.</p>
             </Reveal>
             <Reveal className="path">
-              <div className="path-step"><span className="when">Week 1</span><h3>See it with demo data</h3><p>A walkthrough of the demo clinic: RPM alerts, a TCM episode, a locked month.</p></div>
-              <div className="path-step"><span className="when">Weeks 2–3</span><h3>Set up your organization</h3><p>Roles and queues, the programs you offer, care-plan templates, the fee schedule.</p></div>
-              <div className="path-step"><span className="when">Weeks 3–4</span><h3>Enroll your first patients</h3><p>Consent, starter tasks and care plans. Hand out devices if you run RPM.</p></div>
-              <div className="path-step"><span className="when">Month end</span><h3>Lock your first month</h3><p>Review the worksheet, lock it, and send the codes to your billing system.</p></div>
+              {[
+                { art: "start-demo", when: "Week 1", t: "See it with demo data", alt: "Someone looking through the product's screens" },
+                { art: "start-setup", when: "Weeks 2–3", t: "Set up roles, programs and prices", alt: "A practice manager planning at a whiteboard" },
+                { art: "start-enroll", when: "Weeks 3–4", t: "Enroll your first patients", alt: "A clinician meeting a pregnant patient" },
+                { art: "start-lock", when: "Month end", t: "Lock your first month", alt: "A care manager relaxing at month end" },
+              ].map((st) => (
+                <div key={st.art} className="path-step">
+                  <span className="when">{st.when}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="path-art" src={`/illustrations/${st.art}.svg`} alt={st.alt} loading="lazy" width={720} height={600} />
+                  <h3>{st.t}</h3>
+                </div>
+              ))}
             </Reveal>
           </div>
         </section>
@@ -513,7 +508,9 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
             <Reveal className="left" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <span className="eyebrow">Questions</span>
               <h2 className="h2">Asked by <em>practice managers.</em></h2>
-              <p className="muted">Something else? <a href={demoHref}>Email us</a> and we&apos;ll get back to you.</p>
+              <p className="muted">Something else? <a href={demoHref}>Email us</a>.</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="faq-art" src="/illustrations/faq-reader.svg" alt="" loading="lazy" width={276} height={340} />
             </Reveal>
             <Reveal className="faq-list">
               {faqs.map((f) => (
@@ -528,14 +525,17 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
 
         {/* ---------------- CTA ---------------- */}
         <section className="cta blueprint">
-          <BrandMark className="cta-mark" size={420} />
           <div className="wrap cta-in">
-            <Reveal>
+            <Reveal className="cta-actions">
               <h2>See your next month <em>add up.</em></h2>
-            </Reveal>
-            <Reveal className="cta-actions" delay={120}>
-              <p>Thirty minutes with the demo clinic: an RPM alert to a locked month, and your questions about your programs.</p>
+              <p>Thirty minutes with the demo clinic.</p>
               <a className="btn btn-light" href={demoHref}>Book a demo <ArrowRight className="go" size={18} strokeWidth={1.5} /></a>
+            </Reveal>
+            <Reveal delay={160}>
+              <Bp dark className="cta-sheet">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="cta-art" src="/illustrations/cta-team.svg" alt="A provider, a nurse and a patient walking together" loading="lazy" width={727} height={474} />
+              </Bp>
             </Reveal>
           </div>
         </section>
@@ -577,7 +577,7 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
           </div>
           <div className="foot-base">
             <span>© {new Date().getFullYear()} AsclepXCare</span>
-            <span>CPT® is a registered trademark of the American Medical Association. Screens show synthetic demo data.</span>
+            <span>CPT® is a registered trademark of the American Medical Association. Screens show synthetic demo data. Illustrations: <a href="https://www.humaaans.com/">Humaaans</a> by Pablo Stanley.</span>
           </div>
         </div>
       </footer>

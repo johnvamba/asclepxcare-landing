@@ -4,6 +4,16 @@ import { Activity, Check, ClipboardList, ListChecks, Receipt, Send, Smartphone }
 import { TitleBlock } from "./TitleBlock";
 import { AlertsMock, CarePlanMock, PortalMock, ReferralMock, WorklistMock, WorksheetMock } from "./mockups/Mockups";
 
+function PortalScene() {
+  return (
+    <div className="portal-scene">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/illustrations/patient-home.svg" alt="A patient at home in a wheelchair, checking their care on a phone" width={710} height={620} />
+      <PortalMock />
+    </div>
+  );
+}
+
 const tabs = [
   {
     id: "worklist", label: "Worklist", icon: ListChecks,
@@ -60,15 +70,14 @@ const tabs = [
   {
     id: "portal", label: "Portal", icon: Smartphone,
     title: "Patients and caregivers see what was published, nothing else.",
-    body: "Patients sign in to see their published care plans, their readings as charts with goals drawn in, and secure messages with the care team. Caregivers get their own login, and see nothing until consent is recorded.",
+    body: "Published care plans, readings as charts with goals drawn in, and messages with the care team, from home.",
     points: [
       "Only published plan versions are visible",
-      "30-day charts for blood pressure, weight and glucose, plus readings taken at home",
-      "Screenings like the PHQ-9 can be sent to the portal to fill in",
-      "A caregiver sees only the parts of the record they were given",
+      "Readings taken at home, charted over 30 days",
+      "Caregivers see nothing until consent is recorded",
     ],
     rows: [["Phase", "P7 portal"], ["Access", "Scoped per caregiver"], ["Gate", "Proxy needs consent"]] as [string, string][],
-    mock: <PortalMock />,
+    mock: <PortalScene />,
   },
   {
     id: "referrals", label: "Referrals", icon: Send,

@@ -44,6 +44,22 @@ Fonts are self-hosted through `@fontsource`, so nothing loads from Google.
 | `components/TierBand.tsx` | The systolic BP tier band, cycling through example readings |
 | `components/Pricing.tsx` | The plan cards and the active-patient calculator |
 | `public/screens/` | Real screenshots from the demo organization |
+| `components/CareTeam.tsx` | The care team as scale figures on one floor line |
+| `public/illustrations/` | Recoloured Humaaans illustrations (generated, see below) |
+| `scripts/illustrations.py` | Rebuilds `public/illustrations/` from the Humaaans source files |
+
+## Illustrations
+
+The people are [Humaaans](https://www.humaaans.com/) by Pablo Stanley, recoloured into the design system's palette:
+slate blues, clinical teal, white coats and one muted warm accent. Skin tones vary across the cast, and a few
+figures are composed from single pieces (head, body, bottom). To change a figure, its colours or a scene, edit the
+script and run:
+
+```bash
+python3 scripts/illustrations.py "D:/opensource/Flat Assets" public/illustrations
+```
+
+Credit is in the footer.
 
 All names and figures shown in the drawings and screens are synthetic demo data. Animations are off when the
 visitor's system asks for reduced motion.
