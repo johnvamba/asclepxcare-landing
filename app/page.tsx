@@ -261,7 +261,7 @@ export default function Home() {
               ))}
             </Reveal>
 
-            <div className="mon-api">
+{/*            <div className="mon-api">
               <Reveal style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 <h3 className="h3">A device data API vendors can use on day one</h3>
                 <p className="muted">
@@ -281,7 +281,7 @@ curl -X POST https://your-host/api/monitoring/v1/readings \\
 
 `}<span className="c"># → accepted: 2 · classification: caution · alerts: 1</span></code></pre>
               </Reveal>
-            </div>
+            </div>*/}
           </div>
         </section>
 
@@ -389,7 +389,7 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/screens/patient-documents.png" alt="A patient's Forms and documents tab: a scored enrollment assessment and a PCP letter, each with view, download, print and send actions, and a history of who sent what to whom." loading="lazy" width={1160} height={660} />
                 </Bp>
-                <figcaption><b>FIG. 1</b>A patient&apos;s forms and documents: a scored enrollment assessment and a letter to the PCP, with the record of every send.</figcaption>
+                <figcaption><b>FIG. 1</b>A demo patient&apos;s forms and documents: a scored enrollment assessment and a letter to the PCP, with the record of every send.</figcaption>
               </Reveal>
               <Reveal as="figure" className="shot shot-offset" delay={120} style={{ margin: 0 }}>
                 <Bp className="frame">
