@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export default function NotFound() {
@@ -7,7 +8,7 @@ export default function NotFound() {
       <span className="eyebrow">404 · page not found</span>
       <h1 className="display" style={{ maxWidth: "14ch" }}>This sheet isn&apos;t in the <em>drawing set.</em></h1>
       <p className="lede">The page may have moved. The product, programs and pricing are all on the home page.</p>
-      <a className="btn btn-primary" href="/" style={{ width: "max-content" }}>Go to the home page</a>
+      <Link className="btn btn-primary" href="/" style={{ width: "max-content" }}>Go to the home page</Link>
     </main>
   );
 }

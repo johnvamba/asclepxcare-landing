@@ -1,6 +1,7 @@
 "use client";
 import type { CSSProperties } from "react";
 import { useInView } from "./useInView";
+import { asset } from "@/lib/asset";
 
 // The care team as architectural scale figures on one floor line: the team walks in from the
 // left, the patient and their caregiver face them from the right, and the dimension line between
@@ -21,7 +22,7 @@ function Figure({ f, i, from }: { f: (typeof team)[number]; i: number; from: "le
   return (
     <figure className={`ct-fig ct-from-${from}`} style={{ "--i": i, "--w": f.w } as CSSProperties}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/illustrations/${f.src}.svg`} alt="" width={f.w} height={470} />
+      <img src={asset(`/illustrations/${f.src}.svg`)} alt="" width={f.w} height={470} />
       <figcaption>
         <b>{f.role}</b>
         <span>{f.uses}</span>

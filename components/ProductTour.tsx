@@ -2,13 +2,14 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Activity, Check, ClipboardList, ListChecks, Receipt, Send, Smartphone } from "lucide-react";
 import { TitleBlock } from "./TitleBlock";
+import { asset } from "@/lib/asset";
 import { AlertsMock, CarePlanMock, PortalMock, ReferralMock, WorklistMock, WorksheetMock } from "./mockups/Mockups";
 
 function PortalScene() {
   return (
     <div className="portal-scene">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/illustrations/patient-home.svg" alt="A patient at home in a wheelchair, checking their care on a phone" width={710} height={620} />
+      <img src={asset("/illustrations/patient-home.svg")} alt="A patient at home in a wheelchair, checking their care on a phone" width={710} height={620} />
       <PortalMock />
     </div>
   );

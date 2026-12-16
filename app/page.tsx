@@ -6,6 +6,7 @@ import {
 import { Nav } from "@/components/Nav";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Bp } from "@/components/Bp";
+import { asset } from "@/lib/asset";
 import { Reveal } from "@/components/Reveal";
 import { HeroSchematic } from "@/components/HeroSchematic";
 import { CareTeam } from "@/components/CareTeam";
@@ -387,14 +388,14 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
               <Reveal as="figure" className="shot" style={{ margin: 0 }}>
                 <Bp className="frame">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/screens/patient-documents.png" alt="A patient's Forms and documents tab: a scored enrollment assessment and a PCP letter, each with view, download, print and send actions, and a history of who sent what to whom." loading="lazy" width={1160} height={660} />
+                  <img src={asset("/screens/patient-documents.png")} alt="A patient's Forms and documents tab: a scored enrollment assessment and a PCP letter, each with view, download, print and send actions, and a history of who sent what to whom." loading="lazy" width={1160} height={660} />
                 </Bp>
                 <figcaption><b>FIG. 1</b>A demo patient&apos;s forms and documents: a scored enrollment assessment and a letter to the PCP, with the record of every send.</figcaption>
               </Reveal>
               <Reveal as="figure" className="shot shot-offset" delay={120} style={{ margin: 0 }}>
                 <Bp className="frame">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/screens/form-builder.png" alt="The form builder: a palette of layout, content and question blocks, the enrollment assessment being edited, and template settings for signatures and scoring." loading="lazy" width={1160} height={870} />
+                  <img src={asset("/screens/form-builder.png")} alt="The form builder: a palette of layout, content and question blocks, the enrollment assessment being edited, and template settings for signatures and scoring." loading="lazy" width={1160} height={870} />
                 </Bp>
                 <figcaption><b>FIG. 2</b>The form builder: layout, question and custom blocks such as BMI and diagnosis codes, with signatures and scoring.</figcaption>
               </Reveal>
@@ -494,7 +495,7 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
                 <div key={st.art} className="path-step">
                   <span className="when">{st.when}</span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="path-art" src={`/illustrations/${st.art}.svg`} alt={st.alt} loading="lazy" width={720} height={600} />
+                  <img className="path-art" src={asset(`/illustrations/${st.art}.svg`)} alt={st.alt} loading="lazy" width={720} height={600} />
                   <h3>{st.t}</h3>
                 </div>
               ))}
@@ -510,7 +511,7 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
               <h2 className="h2">Asked by <em>practice managers.</em></h2>
               <p className="muted">Something else? <a href={demoHref}>Email us</a>.</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="faq-art" src="/illustrations/faq-reader.svg" alt="" loading="lazy" width={276} height={340} />
+              <img className="faq-art" src={asset("/illustrations/faq-reader.svg")} alt="" loading="lazy" width={276} height={340} />
             </Reveal>
             <Reveal className="faq-list">
               {faqs.map((f) => (
@@ -534,7 +535,7 @@ Accept: application/fhir+json; `}<span className="k">fhirVersion=4.0</span>{`
             <Reveal delay={160}>
               <Bp dark className="cta-sheet">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="cta-art" src="/illustrations/cta-team.svg" alt="A provider, a nurse and a patient walking together" loading="lazy" width={727} height={474} />
+                <img className="cta-art" src={asset("/illustrations/cta-team.svg")} alt="A provider, a nurse and a patient walking together" loading="lazy" width={727} height={474} />
               </Bp>
             </Reveal>
           </div>
