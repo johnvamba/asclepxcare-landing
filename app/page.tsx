@@ -139,6 +139,42 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ---------------- PRODUCT TOUR ---------------- */}
+        <section className="sec sec-white" id="product">
+          <div className="wrap">
+            <Reveal className="sec-head">
+              <div className="left">
+                <span className="eyebrow">The product</span>
+                <h2 className="h2">Six screens your team <em>will live in.</em></h2>
+              </div>
+              <p className="lede">
+                Nurses work from the worklist, care managers from care plans and alerts, billing from the worksheet.
+                Patients and outside organizations get their own narrow views.
+              </p>
+            </Reveal>
+            <Reveal><ProductTour /></Reveal>
+          </div>
+        </section>
+
+        {/* ---------------- PROGRAM LIBRARY ---------------- */}
+        <section className="sec" id="programs">
+          <div className="wrap">
+            <Reveal className="sec-head">
+              <div className="left">
+                <span className="eyebrow">Program library</span>
+                <h2 className="h2">{programs.length} Medicare programs, <em>ready to offer.</em></h2>
+              </div>
+              <p className="lede">
+                Each comes with its CMS requirements, starter tasks, consent rule and CY 2026 billing rule. Nine are in
+                every catalogue from day one; an administrator adds the rest. Corrections to a library program reach every
+                organization that didn&apos;t change it.
+              </p>
+            </Reveal>
+            <Reveal><ProgramLibrary /></Reveal>
+          </div>
+        </section>
+
+        
         {/* ---------------- HOW PROGRAMS WORK ---------------- */}
         <section className="sec" id="how">
           <div className="wrap">
@@ -184,41 +220,6 @@ export default function Home() {
 }`}</code></pre>
               </Reveal>
             </div>
-          </div>
-        </section>
-
-        {/* ---------------- PRODUCT TOUR ---------------- */}
-        <section className="sec sec-white" id="product">
-          <div className="wrap">
-            <Reveal className="sec-head">
-              <div className="left">
-                <span className="eyebrow">The product</span>
-                <h2 className="h2">Six screens your team <em>will live in.</em></h2>
-              </div>
-              <p className="lede">
-                Nurses work from the worklist, care managers from care plans and alerts, billing from the worksheet.
-                Patients and outside organizations get their own narrow views.
-              </p>
-            </Reveal>
-            <Reveal><ProductTour /></Reveal>
-          </div>
-        </section>
-
-        {/* ---------------- PROGRAM LIBRARY ---------------- */}
-        <section className="sec" id="programs">
-          <div className="wrap">
-            <Reveal className="sec-head">
-              <div className="left">
-                <span className="eyebrow">Program library</span>
-                <h2 className="h2">{programs.length} Medicare programs, <em>ready to offer.</em></h2>
-              </div>
-              <p className="lede">
-                Each comes with its CMS requirements, starter tasks, consent rule and CY 2026 billing rule. Nine are in
-                every catalogue from day one; an administrator adds the rest. Corrections to a library program reach every
-                organization that didn&apos;t change it.
-              </p>
-            </Reveal>
-            <Reveal><ProgramLibrary /></Reveal>
           </div>
         </section>
 
